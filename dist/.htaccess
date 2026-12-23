@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------
-# GURUKUL Sketch: Apache / cPanel / Hostinger configuration
+# Sarvashiva: Apache / cPanel / Hostinger configuration
 # Single-page app: every route (/gallery, /about, /contact, ...)
 # is served by index.html so refreshing a page never gives a 404.
 # ---------------------------------------------------------------

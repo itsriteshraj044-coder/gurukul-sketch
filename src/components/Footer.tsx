@@ -24,12 +24,12 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Logo className="footer-logo" />
+            <Logo className="footer-logo" variant="stacked" />
             <p className="footer-statement">
-              Your photographs, your stories, <em>drawn by hand.</em>
+              Paintings, portraits and art for your walls, <em>made by hand.</em>
             </p>
             <Link to="/custom-sketches#enquiry" className="btn">
-              Request a Custom Sketch <ArrowUpRight size={16} className="btn-icon" aria-hidden />
+              Request Custom Artwork <ArrowUpRight size={16} className="btn-icon" aria-hidden />
             </Link>
           </div>
 
@@ -63,11 +63,13 @@ export function Footer() {
                   <MessageCircle size={16} aria-hidden /> Chat on WhatsApp
                 </a>
               </li>
-              <li>
-                <a href={`mailto:${site.contact.email}`} className="text-link">
-                  <Mail size={16} aria-hidden /> {site.contact.email}
-                </a>
-              </li>
+              {site.contact.email && (
+                <li>
+                  <a href={`mailto:${site.contact.email}`} className="text-link">
+                    <Mail size={16} aria-hidden /> {site.contact.email}
+                  </a>
+                </li>
+              )}
               <li>
                 {site.contact.phoneHref ? (
                   <a href={`tel:${site.contact.phoneHref}`} className="text-link">
@@ -78,7 +80,14 @@ export function Footer() {
                 )}
               </li>
               <li>
-                <span className="footer-plain"><MapPin size={16} aria-hidden /> {site.contact.address}</span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  <MapPin size={16} aria-hidden /> {site.contact.address}
+                </a>
               </li>
             </ul>
             {socials.length > 0 && (
@@ -96,7 +105,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} {site.name}. All artwork shown is the studio's own work.</p>
+          <p>© {new Date().getFullYear()} {site.name}. All artwork shown is our own work.</p>
           <p className="hand footer-hand">made with pencils, paint &amp; patience</p>
         </div>
       </div>

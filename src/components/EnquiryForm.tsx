@@ -61,7 +61,7 @@ function validateStep(step: number, d: Draft): Errors {
 }
 
 /**
- * Four-step custom sketch consultation. Submission goes through
+ * Four-step custom artwork consultation. Submission goes through
  * services/enquiry.ts: a real POST when an endpoint is configured, otherwise
  * an explicit WhatsApp hand-off. Success is only shown after a 2xx response.
  */
@@ -153,7 +153,7 @@ export function EnquiryForm({ preset }: { preset?: { style: string; nonce: numbe
       kind: 'custom-sketch',
       file,
       fields: [
-        { label: 'Artwork', name: 'style', value: selectedStyle?.title ?? draft.style },
+        { label: 'Artwork type', name: 'style', value: selectedStyle?.title ?? draft.style },
         ...(selectedStyle?.asksPeopleCount ? [{ label: 'Number of people', name: 'people', value: draft.people }] : []),
         { label: 'Finish', name: 'finish', value: draft.finish },
         { label: 'Occasion', name: 'occasion', value: draft.occasion },
@@ -268,7 +268,7 @@ export function EnquiryForm({ preset }: { preset?: { style: string; nonce: numbe
   return (
     <form className="enq" onSubmit={onSubmit} noValidate aria-labelledby={`${uid}-title`}>
       <aside className="enq-side">
-        <h3 className="enq-side-title" id={`${uid}-title`}>Your sketch consultation</h3>
+        <h3 className="enq-side-title" id={`${uid}-title`}>Your artwork consultation</h3>
         <ol className="enq-steps">
           {STEPS.map((s, i) => (
             <li key={s.title} className={`enq-step ${i === step ? 'is-current' : ''} ${i < step ? 'is-done' : ''}`} aria-current={i === step ? 'step' : undefined}>
@@ -342,7 +342,7 @@ export function EnquiryForm({ preset }: { preset?: { style: string; nonce: numbe
               <>
                 <h4 className="enq-h" tabIndex={-1} data-step-focus>What would you like us to create?</h4>
                 <fieldset className="enq-fieldset">
-                  <legend className="field-label">Sketch category</legend>
+                  <legend className="field-label">Artwork type</legend>
                   <div className="style-options" id={`${uid}-style`}>
                     {sketchStyles.map((s) => (
                       <label key={s.id} className={`style-option ${draft.style === s.id ? 'is-checked' : ''}`} style={{ ['--accent' as string]: s.accent }}>
@@ -435,7 +435,7 @@ export function EnquiryForm({ preset }: { preset?: { style: string; nonce: numbe
                     value={draft.details}
                     onChange={update('details')}
                     maxLength={1500}
-                    placeholder="Size, where it will hang, a date you have in mind, details to include or leave out…"
+                    placeholder="Size, wall or room, colours to match, a date you have in mind, details to include…"
                   />
                   <span className="field-hint">{draft.details.length} / 1500</span>
                 </div>

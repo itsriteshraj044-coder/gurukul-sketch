@@ -8,16 +8,16 @@ import { gsap, ScrollTrigger } from '../../utils/gsap';
 import { allowRichMotion, prefersReducedMotion } from '../../utils/motion';
 import { artworkById } from '../../data/artworks';
 
-const main = artworkById('pencil-portrait');
-const second = artworkById('bridal-couple-portrait');
-const third = artworkById('gond-deer-tree');
+const main = artworkById('buddha-lotus-canvas');
+const second = artworkById('lotus-pond-canvas');
+const third = artworkById('oranges-still-life-watercolour');
 
 const styles = [
-  { label: 'Pencil', color: 'var(--c-navy)' },
-  { label: 'Portraits', color: 'var(--c-royal)' },
-  { label: 'Couples', color: 'var(--c-red)' },
-  { label: 'Folk art', color: 'var(--c-purple)' },
-  { label: 'Murals', color: 'var(--c-orange)' },
+  { label: 'Spiritual art', color: 'var(--c-purple)' },
+  { label: 'Landscapes', color: 'var(--c-orange)' },
+  { label: 'Watercolour', color: 'var(--c-royal)' },
+  { label: 'Floral', color: 'var(--c-green-deep)' },
+  { label: 'Pencil portraits', color: 'var(--c-navy)' },
 ];
 
 /**
@@ -223,19 +223,19 @@ export function Hero() {
     <section className="hero" ref={ref} aria-labelledby="hero-title">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">Custom sketch &amp; art studio</p>
+          <p className="eyebrow hero-eyebrow">Handmade paintings &amp; custom art</p>
           <div className="hero-title-wrap">
-            <RevealText as="h1" id="hero-title" className="display-hero hero-title" lines={['Your Memories,', '*Beautifully*', '*Drawn.*']} trigger="none" />
+            <RevealText as="h1" id="hero-title" className="display-hero hero-title" lines={['Art for Your', '*Walls,*', '*Made by Hand.*']} trigger="none" />
             <svg className="hero-underline" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true">
               <path d="M4 16 C 90 6, 180 4, 270 10 S 380 18, 416 8" fill="none" stroke="var(--c-gold)" strokeWidth="5" strokeLinecap="round" strokeDasharray="420" />
             </svg>
           </div>
           <p className="lead hero-sub">
-            Turn your favourite photographs into timeless, hand-crafted sketch art, created especially for you.
+            Original paintings on canvas, watercolours and pencil portraits, painted for your home, office or as a gift.
           </p>
           <div className="btn-row hero-ctas">
             <Link to="/custom-sketches#enquiry" className="btn">
-              Create Your Custom Sketch <ArrowUpRight size={16} className="btn-icon" aria-hidden />
+              Order Custom Artwork <ArrowUpRight size={16} className="btn-icon" aria-hidden />
             </Link>
             <Link to="/gallery" className="btn btn--ghost">Explore Our Gallery</Link>
           </div>
@@ -287,12 +287,12 @@ export function Hero() {
           </div>
 
           <p className="hero-note hand hero-note--1" aria-hidden="true">
-            graphite, by hand
+            painted by hand
             <svg viewBox="0 0 60 40" width="52" height="34" fill="none">
               <path d="M4 6 C 20 4, 40 12, 50 32 M50 32 l-10 -3 M50 32 l2 -10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </p>
-          <p className="hero-note hand hero-note--2" aria-hidden="true">painted in colour</p>
+          <p className="hero-note hand hero-note--2" aria-hidden="true">watercolour, on paper</p>
         </div>
       </div>
 

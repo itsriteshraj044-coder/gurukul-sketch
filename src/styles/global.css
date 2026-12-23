@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GURUKUL Sketch: design tokens + base
+   Sarvashiva: design tokens + base
    Colours come straight from the logo. White / warm paper dominate; the
    brand colours are used as small, deliberate accents.
    ========================================================================== */
@@ -26,7 +26,7 @@
   --c-line: rgba(32, 35, 50, 0.12);
   --c-line-strong: rgba(32, 35, 50, 0.22);
 
-  /* The logo's lettering as one stripe: G U R U K U L ▶ */
+  /* Multicolour accent stripe */
   --stripe: linear-gradient(
     90deg,
     var(--c-royal) 0 12.5%,

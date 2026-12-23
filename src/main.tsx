@@ -13,7 +13,7 @@ import { unconfiguredFields } from './config/site';
 if (import.meta.env.DEV) {
   const missing = unconfiguredFields();
   if (missing.length) {
-    console.info(`[GURUKUL Sketch] Placeholder settings still to fill in (src/config/site.ts / .env): ${missing.join(', ')}`);
+    console.info(`[Sarvashiva] Settings still to fill in (src/config/site.ts / .env): ${missing.join(', ')}`);
   }
 }
 

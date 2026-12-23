@@ -17,7 +17,7 @@ export function WhatsAppButton() {
       href={whatsappLink(defaultWhatsappMessage)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with GURUKUL Sketch on WhatsApp (opens in a new tab)"
+      aria-label="Chat with Sarvashiva on WhatsApp at +91 93118 83051 (opens in a new tab)"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1.2, type: 'spring', stiffness: 260, damping: 20 }}

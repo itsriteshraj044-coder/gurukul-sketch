@@ -3,7 +3,6 @@ import { Ear, PenTool, ScanSearch, MessageSquareHeart, ClipboardCheck, Eye, Imag
 import { Seo } from '../components/Seo';
 import { PageHero } from '../components/PageHero';
 import { RevealText } from '../components/RevealText';
-import { VideoFrame } from '../components/VideoFrame';
 import { CTASection } from '../components/CTASection';
 import { usePageMotion } from '../hooks/usePageMotion';
 import { useGsap } from '../hooks/useGsap';
@@ -12,30 +11,33 @@ import { allowRichMotion } from '../utils/motion';
 import { artworkById } from '../data/artworks';
 import '../styles/pages.css';
 
-const heroMain = artworkById('heritage-portrait');
-const heroSide = artworkById('gond-tree-of-life');
-const storyArt = artworkById('restaurant-foliage-mural');
-const detailArt = artworkById('bridal-couple-portrait');
-const personalA = artworkById('family-nameplate');
-const personalB = artworkById('floral-panel-wall');
+const heroMain = artworkById('radha-krishna-canvas');
+const heroSide = artworkById('buddha-lotus-canvas');
+const storyArt = artworkById('street-vendor-painting');
+const detailArt = artworkById('woman-contemporary-canvas');
+const personalA = artworkById('interior-line-art');
+const personalB = artworkById('lotus-pond-canvas');
+const ctaArt = artworkById('calla-lily-sunset-canvas');
 
 const approach = [
-  { icon: Ear, title: 'We listen first', text: 'Who is in the photograph, what the moment meant, where the piece will live. The story shapes the artwork.' },
-  { icon: ScanSearch, title: 'We study the reference', text: 'Proportion, light and expression are worked out from your photo before the first confident line goes down.' },
-  { icon: PenTool, title: 'We build it by hand', text: 'Layer by layer, in graphite, charcoal or paint, refining until the likeness and the feeling both hold.' },
+  { icon: Ear, title: 'We listen first', text: 'What you love, where the piece will hang, the colours of the room. Your space shapes the artwork.' },
+  { icon: ScanSearch, title: 'We plan the piece', text: 'Size, composition, light and colour are worked out before the first confident stroke goes down.' },
+  { icon: PenTool, title: 'We paint it by hand', text: 'Layer by layer, in watercolour, graphite or paint on canvas, refining until the piece feels finished.' },
 ];
 
 const commitments = [
   { icon: MessageSquareHeart, text: 'We take the time to understand what the artwork means to you.' },
   { icon: ClipboardCheck, text: 'Size, medium and details are agreed with you before work begins.' },
-  { icon: Eye, text: 'We pay attention to the small things that make a portrait feel like the person.' },
-  { icon: Images, text: 'Your photographs are treated with care and used for your artwork.' },
+  { icon: Eye, text: 'We pay attention to the small details that make a painting come alive.' },
+  { icon: Images, text: 'Any photographs you share are treated with care and used only for your artwork.' },
 ];
 
-const studioClips = [
-  { src: '/video/studio-wide.mp4', poster: '/video/studio-wide-poster.webp', label: 'Young artists painting at easel-lined tables in the studio', wide: true },
-  { src: '/video/studio-palette.mp4', poster: '/video/studio-palette-poster.webp', label: 'Watercolour palettes and sketchbooks on a studio table', wide: false },
-  { src: '/video/watercolour-session.mp4', poster: '/video/watercolour-session-poster.webp', label: 'Watercolour washes being laid down in a sketchbook', wide: true },
+const studioPieces = [
+  { art: artworkById('himalayan-village-watercolour'), wide: true },
+  { art: artworkById('oranges-still-life-watercolour'), wide: false },
+  { art: artworkById('red-roof-cottage-watercolour'), wide: true },
+  { art: artworkById('ganesha-veena-canvas'), wide: false },
+  { art: artworkById('blue-leaves-canvas'), wide: true },
 ];
 
 export default function About() {
@@ -68,17 +70,17 @@ export default function About() {
   return (
     <div ref={ref} data-motion-scope>
       <Seo
-        title="About Us: Art That Makes Memories Last"
-        description="GURUKUL Sketch turns meaningful photographs and personal moments into hand-made sketches, portraits, folk art and murals, with care for every detail."
+        title="About Us: Handmade Art for Your Walls"
+        description="Sarvashiva creates original hand-painted art: spiritual and Indian contemporary paintings, landscapes, watercolours, florals and pencil portraits, from Gurgaon, Haryana."
       />
       <PageHero
         className="about-hero"
-        eyebrow="About GURUKUL Sketch"
-        title={['Art That Makes', '*Memories Last.*']}
+        eyebrow="About Sarvashiva"
+        title={['Art That Brings', '*a Room to Life.*']}
         intro={
           <p>
-            We transform meaningful photographs and personal moments into custom artwork: pencil and charcoal
-            portraits, couple paintings, folk art and hand-painted walls, each made for one person, one family or one place.
+            We create original, hand-painted art: spiritual and Indian contemporary canvases, landscapes,
+            watercolours, florals and pencil portraits, each made for one home, one office or one person.
           </p>
         }
         media={
@@ -106,17 +108,17 @@ export default function About() {
           </div>
           <div className="story-copy">
             <p className="eyebrow" data-reveal>Our story</p>
-            <RevealText lines={['More than a file', '*on your phone.*']} className="h2" id="story-title" />
+            <RevealText lines={['More than', '*a print.*']} className="h2" id="story-title" />
             <div className="story-text" data-reveal>
               <p className="lead">
-                GURUKUL Sketch exists for a simple reason: the photographs we treasure deserve more than a place in a
-                camera roll.
+                Sarvashiva exists for a simple reason: the walls we live with deserve real, hand-made art, not a
+                mass-produced print.
               </p>
               <p>
-                A portrait drawn by hand slows a moment down. It asks someone to look closely at a face, a gesture, the
-                way two people lean into each other, and to put that on paper or on a wall with care. That same care
-                goes into every commission, whether it is a single pencil portrait, a couple painting for a wedding, a
-                Gond-inspired folk piece or a mural for a café.
+                A painting made by hand slows a moment down. It asks someone to look closely at a face, a street, the
+                light on a mountain lake, and to put that on paper or canvas with care. That same care goes into every
+                piece, whether it is a Buddha for a living room, a Radha Krishna canvas, a watercolour of a quiet
+                cottage or a pencil portrait for an anniversary.
               </p>
             </div>
           </div>
@@ -129,11 +131,11 @@ export default function About() {
           <div className="section-head section-head--split">
             <div>
               <p className="eyebrow" data-reveal>Our creative approach</p>
-              <RevealText lines={['Look closely.', '*Then draw.*']} className="h2" id="approach-title" />
+              <RevealText lines={['Look closely.', '*Then paint.*']} className="h2" id="approach-title" />
             </div>
             <p className="lead" data-reveal>
-              Good likeness is rarely about copying a photo line for line. It is about noticing what makes a person
-              recognisable, and keeping it.
+              A good painting is rarely about copying a photo line for line. It is about noticing what makes a subject
+              special, and keeping it.
             </p>
           </div>
           <ol className="approach-list" data-reveal-stagger>
@@ -156,8 +158,8 @@ export default function About() {
             <p className="eyebrow" data-reveal>Attention to detail</p>
             <RevealText lines={['The small things', '*are the whole thing.*']} className="h2" id="detail-title" />
             <p className="lead" data-reveal>
-              The shine on a necklace, the fold of a saree, mehendi on a hand, the light catching someone’s hair. These
-              are the details people notice first when they see a portrait of someone they love.
+              The pattern on a golden jhumka, the fold of a dupatta, the shine of a bindi, the light on a lotus petal.
+              These are the details people notice first when they stand in front of a painting.
             </p>
             <p className="hand detail-hand" data-reveal>keep scrolling, lean in ↓</p>
           </div>
@@ -181,7 +183,7 @@ export default function About() {
             <p className="eyebrow" data-reveal>Personalized artwork</p>
             <RevealText lines={['Made for one home,', '*one story.*']} className="h2" id="personal-title" />
             <p className="lead" data-reveal>
-              A family nameplate for the front door. Floral panels for a quiet corner. A portrait sized for the wall above
+              Line art for a modern workspace. A lotus canvas for a quiet bedroom. A large landscape for the wall above
               the sofa. Each piece is planned around the people and the place it is made for.
             </p>
           </div>
@@ -206,24 +208,26 @@ export default function About() {
           <div className="section-head section-head--split">
             <div>
               <p className="eyebrow" data-reveal>The value of handmade art</p>
-              <RevealText lines={['A filter takes a second.', '*This takes care.*']} className="h2" id="handmade-title" />
+              <RevealText lines={['A print takes a second.', '*This takes care.*']} className="h2" id="handmade-title" />
             </div>
             <p className="lead" data-reveal>
-              Every stroke in a hand-made piece is a decision someone made while looking at your photograph. That is what
-              gives it warmth no filter can copy, and why it becomes something to keep.
+              Every stroke in a hand-made piece is a decision an artist made while painting it. That is what gives it a
+              warmth no print can copy, and why it becomes something to keep.
             </p>
           </div>
         </div>
-        <div className="reel" aria-label="Moments from the studio">
+        <div className="reel" aria-label="More from the studio">
           <div className="reel-track">
-            {studioClips.map((c) => (
-              <figure key={c.src} className={`reel-item ${c.wide ? 'reel-item--wide' : ''}`}>
-                <VideoFrame src={c.src} poster={c.poster} label={c.label} />
+            {studioPieces.map(({ art, wide }) => (
+              <figure key={art.id} className={`reel-item ${wide ? 'reel-item--wide' : ''}`}>
+                <div className="video-frame">
+                  <img src={art.thumbnail} alt={art.alt} width={art.width} height={art.height} loading="lazy" />
+                </div>
               </figure>
             ))}
           </div>
         </div>
-        <p className="container reel-caption hand">moments from the studio</p>
+        <p className="container reel-caption hand">more from the studio</p>
       </section>
 
       {/* ---------- Commitment ---------- */}
@@ -245,10 +249,10 @@ export default function About() {
       </section>
 
       <CTASection
-        title={['Ready to see your', 'memory *drawn by hand?*']}
+        title={['Ready for a piece', 'that’s *made for you?*']}
         text="Browse the gallery for inspiration, or tell us about your idea and we will take it from there."
         secondary="gallery"
-        image={{ src: artworkById('watercolour-couple-portrait').thumbnail!, alt: artworkById('watercolour-couple-portrait').alt!, width: 1080, height: 732 }}
+        image={{ src: ctaArt.thumbnail!, alt: ctaArt.alt!, width: ctaArt.width, height: ctaArt.height }}
       />
     </div>
   );

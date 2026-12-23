@@ -1,6 +1,8 @@
-# GURUKUL Sketch: Website
+# Sarvashiva: Website
 
-A five-page website for **GURUKUL Sketch**: custom sketches, painted portraits, folk art and hand-painted murals.
+A five-page website for **Sarvashiva** (sarvashiva.com): handmade paintings, spiritual and Indian contemporary art, landscapes, watercolours, florals and custom pencil portraits.
+
+Phone / WhatsApp: +91 93118 83051 · Address: 1315/3, Rajiv Nagar East, Gurgaon, Haryana 122001
 
 **Stack:** React 19 · TypeScript · Vite 8 · React Router 7 · Framer Motion · GSAP + ScrollTrigger · Lenis · Lucide icons · plain CSS (no UI framework).
 
@@ -8,8 +10,8 @@ A five-page website for **GURUKUL Sketch**: custom sketches, painted portraits, 
 | --- | --- |
 | `/` | Home: hero, collection, before/after, process, why us, portfolio, testimonials, CTA |
 | `/gallery` | Filterable masonry gallery + lightbox (`/gallery?category=murals` deep-links a filter) |
-| `/custom-sketches` | Style cards + 4-step enquiry form (`#enquiry` jumps to the form, `?style=couple` preselects a style) |
-| `/about` | Brand story, approach, detail, personalisation, studio videos, commitment |
+| `/custom-sketches` | Custom Art: style cards + 4-step enquiry form (`#enquiry` jumps to the form, `?style=spiritual` preselects a style) |
+| `/about` | Brand story, approach, detail, personalisation, artwork reel, commitment |
 | `/contact` | Contact form + WhatsApp / email / details |
 
 ---
@@ -47,35 +49,34 @@ Every `VITE_*` value ends up in the public JavaScript bundle. **Never put API ke
 
 Set `VITE_SITE_URL` in the host's build environment so the sitemap and canonical URLs are generated.
 
-## 3. Contact details: fill these in first
+## 3. Contact details
 
 All business details live in **`src/config/site.ts`**:
 
 ```ts
 contact: {
-  whatsappNumber: '',            // digits with country code, e.g. '919876543210'
-  phoneDisplay: '+91 XXXXX XXXXX',
-  phoneHref: '',                 // e.g. '+919876543210' (empty = no tap-to-call link)
-  email: 'hello@your-domain.example',
-  address: '[Your studio address]',
-  responseNote: '[Your working hours]',
+  whatsappNumber: '919311883051',
+  phoneDisplay: '+91 93118 83051',
+  phoneHref: '+919311883051',
+  email: '',                     // empty = every email link is hidden
+  address: '1315/3, Rajiv Nagar East, Gurgaon, Haryana 122001',
+  responseNote: '',              // empty = hidden
 },
 social: { instagram: '', facebook: '', youtube: '', pinterest: '' }, // empty = hidden
 testimonialsAreSamples: true,
 ```
 
-- Until `whatsappNumber` is set, WhatsApp links open WhatsApp with the message pre-filled and let the visitor pick the contact. Set the number so messages go straight to the studio.
-- In development, the browser console lists any fields still holding placeholders.
+- WhatsApp links, the floating "Chat with us" button and both forms send messages straight to the number above.
+- Add an email address here to show email links again. In development, the browser console lists missing settings.
 
 ## 4. Artwork and images
 
 ### Where images live
 - Artwork: `public/artwork/` (WebP). Each piece has two files: `name.webp` (max 1600px) and `name-sm.webp` (max 720px thumbnail).
-- Studio videos: `public/video/` (silent MP4 + `-poster.webp`).
-- Logo: `src/assets/logo.webp`.
+- Logo: `src/assets/logo.webp` (horizontal, navigation + preloader) and `src/assets/logo-stacked.webp` (footer). Both have a transparent background, gold emblem and black lettering. Favicons: `public/favicon.png`, `public/apple-touch-icon.png`.
 
 ### Supplied assets used
-The 29 supplied WhatsApp files contained **5 exact duplicates**, which were removed, leaving 1 logo, 19 unique artworks and 4 videos. Every unique artwork is used, and **no image appears twice on the same page**. One image (the Gond deer painting) had a visiting card printed above it; it was cropped to the artwork only, so the card's phone numbers aren't published.
+17 supplied artwork photos are used. Each one was cleaned of WhatsApp compression noise, upscaled to a 2000px long side, given light contrast/sharpening, and saved as WebP. Photos of framed canvases taken in a shop (Radha Krishna, Buddha, mountain lake, Ganesha) were cropped to the painting. The old studio videos were removed.
 
 ### Add a new artwork
 1. Export the image and drop it in `public/artwork/`, ideally as `my-piece.webp` (≤1600px long side) plus `my-piece-sm.webp` (≤720px). JPG/PNG also work.
@@ -99,25 +100,23 @@ The gallery, filters, counts, lightbox and footer links update automatically.
 Overwrite the file in `public/artwork/` with the same name, then update `width` / `height` in `artworks.ts` if the proportions changed.
 
 ### Categories
-Edit **`src/data/categories.ts`**. Change `label` to rename a category, but keep its `id`. Categories marked `hideWhenEmpty: true` (Family, Charcoal) are hidden from the gallery filters until they have artwork; once you add pieces with those ids, the filters appear on their own.
+Edit **`src/data/categories.ts`**. Change `label` to rename a category, but keep its `id`. Categories marked `hideWhenEmpty: true` are hidden from the gallery filters until they have artwork.
 
-### Order styles (Custom Sketches page)
-Edit **`src/data/sketchStyles.ts`**. The style cards and the enquiry form's options both read from it. A style without an `image` shows a branded "made to order" tile, which is used for Family and Charcoal because no real examples were supplied yet.
+### Order styles (Custom Art page)
+Edit **`src/data/sketchStyles.ts`**. The style cards and the enquiry form's options both read from it. A style without an `image` shows a branded "made to order" tile.
 
 ### Before / after slider
 **`src/data/transformation.ts`**. No matching photo → artwork pair was supplied, so the slider currently compares a pencil-style rendering of a finished painting with the painting itself, and it is **clearly labelled "Illustrative preview"** on the page. To use a real pair (with the customer's consent), set `before` to the original photo, `after` to the finished piece, and `illustrative: false`.
 
 ### Logo
-Replace `src/assets/logo.webp` with a transparent version (PNG/WebP/SVG; update the import in `src/components/Logo.tsx` if the extension changes). The lettering is knocked out of the colour blocks, so the logo is only ever placed on light surfaces.
+Replace `src/assets/logo.webp` / `logo-stacked.webp` with new transparent files (update the sizes in `src/components/Logo.tsx` if the proportions change). The lettering is black, so the logo is only placed on light surfaces.
 
 ### Testimonials
 `src/data/testimonials.ts` holds **placeholder text**, labelled on the page as sample reviews. Replace it with real customer words (with their permission), then set `testimonialsAreSamples: false` in `site.ts` to remove the label.
 
 ## 5. Copy to review
 
-The copy avoids invented facts: there are no founder names, years, customer counts, awards, prices or delivery times. Some lines still describe how the studio works, for example "size, medium and details are agreed with you before work begins" and the commitments on the About page. Please confirm they match how GURUKUL Sketch actually operates.
-
-The studio videos are captioned only as "moments from the studio". If the studio runs art classes and wants to promote them, that would be a new section.
+The copy avoids invented facts: there are no founder names, years, customer counts, awards, prices or delivery times. Artwork mediums say "painting on canvas" where the exact paint (acrylic / oil) is not known. Some lines describe how the studio works, for example "size, medium, colours and framing are confirmed with you before work begins" and the commitments on the About page. Please confirm they match how Sarvashiva actually operates.
 
 ## 6. Form submissions
 
@@ -144,7 +143,7 @@ The success screen appears **only** when the endpoint returns a 2xx status. Erro
 - **Framer Motion:** navigation indicator, mobile menu, route transitions, card hovers, gallery filter layout animations, lightbox, form steps and testimonial slider.
 - **Lenis:** smooth scrolling, driven by GSAP's ticker so there is only one animation loop.
 - Every GSAP effect runs inside `gsap.context` and is reverted on unmount, so it is safe under React Strict Mode. The two libraries never animate the same property on the same element.
-- **Reduced motion:** with `prefers-reduced-motion`, there is no preloader and no Lenis, nothing is hidden or animated in, and videos don't autoplay. Parallax and pointer effects run only on wide screens with a mouse.
+- **Reduced motion:** with `prefers-reduced-motion`, there is no preloader and no Lenis, and nothing is hidden or animated in. Parallax and pointer effects run only on wide screens with a mouse.
 
 ## 8. Project structure
 
@@ -155,14 +154,14 @@ src/
   services/enquiry.ts     form submission adapter (API / WhatsApp)
   components/             Navbar, Footer, Preloader, CustomCursor, RevealText, ScrollReveal,
                           ArtworkCard, MasonryGrid, Lightbox, BeforeAfter, TestimonialSlider,
-                          EnquiryForm, CTASection, VideoFrame, PageHero, Seo, WhatsAppButton
+                          EnquiryForm, CTASection, PageHero, Seo, WhatsAppButton
   components/home/Hero.tsx
   hooks/                  SmoothScroll (Lenis), useGsap, usePageMotion, useFocusTrap, ...
   layouts/MainLayout.tsx  shell, route transitions, hash scrolling
   pages/                  Home, Gallery, CustomSketches, About, Contact, NotFound
   styles/                 global (tokens), layout, sections, gallery, home, pages
 public/
-  artwork/  video/  favicon.svg  og-image.jpg  _redirects
+  artwork/  favicon.png  apple-touch-icon.png  og-image.jpg  _redirects
 scripts/generate-sitemap.mjs
 ```
 

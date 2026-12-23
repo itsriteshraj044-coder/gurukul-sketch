@@ -11,4 +11,4 @@ export function whatsappLink(message = ''): string {
 }
 
 export const defaultWhatsappMessage =
-  'Hello GURUKUL Sketch! I would like to know more about a custom sketch.';
+  'Hello Sarvashiva! I would like to know more about your paintings and custom artwork.';

@@ -21,12 +21,12 @@ export type Transformation = {
 };
 
 export const transformation: Transformation = {
-  before: '/artwork/engagement-couple-portrait.webp',
-  after: '/artwork/engagement-couple-portrait.webp',
+  before: '/artwork/mountain-lake-canvas.webp',
+  after: '/artwork/mountain-lake-canvas.webp',
   beforeLabel: 'Original Photo',
-  afterLabel: 'Finished Sketch',
-  alt: 'Couple portrait shown as a pencil-style study and as the finished painted artwork',
-  width: 1080,
-  height: 1535,
+  afterLabel: 'Finished Painting',
+  alt: 'Mountain lake painting shown as a pencil-style study and as the finished painted canvas',
+  width: 1229,
+  height: 2000,
   illustrative: true,
 };

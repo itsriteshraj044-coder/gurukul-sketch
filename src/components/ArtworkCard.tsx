@@ -40,7 +40,7 @@ export function ArtworkCard({ to, image, alt, index, title, text, accent, classN
           variants={{ rest: { y: 0 }, hover: { y: -8 } }}
           transition={{ duration: 0.5, ease: ease.out }}
         >
-          <div className="card-media media" data-clip>
+          <div className="card-media media" data-clip style={{ aspectRatio: `${width} / ${height}` }}>
             <div className="clip-inner">
               <img src={image} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
             </div>

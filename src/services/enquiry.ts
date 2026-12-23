@@ -34,7 +34,7 @@ export const enquiryMode: 'api' | 'whatsapp' = endpoint ? 'api' : 'whatsapp';
 
 export function formatEnquiryText(payload: EnquiryPayload): string {
   const heading =
-    payload.kind === 'custom-sketch' ? 'New custom sketch enquiry (GURUKUL Sketch website)' : 'New enquiry (GURUKUL Sketch website)';
+    payload.kind === 'custom-sketch' ? 'New custom artwork enquiry (Sarvashiva website)' : 'New enquiry (Sarvashiva website)';
   const lines = payload.fields.filter((f) => f.value.trim()).map((f) => `${f.label}: ${f.value.trim()}`);
   if (payload.file) lines.push(`Reference photo: ${payload.file.name} (I will attach it in this chat)`);
   return [heading, '', ...lines].join('\n');

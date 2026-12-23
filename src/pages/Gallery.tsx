@@ -7,13 +7,14 @@ import { PageHero } from '../components/PageHero';
 import { MasonryGrid } from '../components/MasonryGrid';
 import { Lightbox } from '../components/Lightbox';
 import { CTASection } from '../components/CTASection';
-import { VideoFrame } from '../components/VideoFrame';
 import { usePageMotion } from '../hooks/usePageMotion';
-import { artworks } from '../data/artworks';
+import { artworks, artworkById } from '../data/artworks';
 import { categories, categoryById } from '../data/categories';
 import '../styles/gallery.css';
 import '../styles/pages.css';
 
+const heroArt = artworkById('himalayan-village-watercolour');
+const ctaArt = artworkById('mountain-lake-canvas');
 
 export default function Gallery() {
   const ref = useRef<HTMLDivElement>(null);
@@ -50,23 +51,21 @@ export default function Gallery() {
   return (
     <div ref={ref} data-motion-scope>
       <Seo
-        title="Gallery: Sketches, Portraits, Folk Art & Murals"
-        description="Browse GURUKUL Sketch artwork: pencil sketches, couple and heritage portraits, Gond-inspired folk art, nameplates and hand-painted wall murals."
+        title="Gallery: Paintings, Watercolours & Portraits"
+        description="Browse Sarvashiva artwork: Buddha, Radha Krishna and Ganesha paintings, landscapes on canvas, watercolours, floral art and pencil portraits."
       />
       <PageHero
         className="gallery-hero"
         eyebrow="The gallery"
-        title={['A Gallery of', '*Personal Stories.*']}
-        intro="Explore the different styles of custom sketch art and discover the one that speaks to you."
+        title={['A Gallery of', '*Handmade Art.*']}
+        intro="Explore our paintings, watercolours and portraits, and discover the style that suits your space."
         media={
           <div className="gh-video">
             <div className="art-frame gh-video-frame media" data-clip>
               <div className="clip-inner">
-                <VideoFrame
-                  src="/video/watercolour-session.mp4"
-                  poster="/video/watercolour-session-poster.webp"
-                  label="Watercolour washes being laid down in a sketchbook"
-                />
+                <div className="video-frame">
+                  <img src={heroArt.image} alt={heroArt.alt} width={heroArt.width} height={heroArt.height} fetchPriority="high" />
+                </div>
               </div>
             </div>
             <p className="hand gh-note" data-reveal>every piece starts on a blank page</p>
@@ -112,7 +111,7 @@ export default function Gallery() {
             <div className="gallery-empty" role="status">
               <ImageOff size={32} aria-hidden />
               <h3 className="h3">No {activeCat?.label.toLowerCase() ?? 'artwork'} in the gallery yet</h3>
-              <p className="muted">Every piece is made to order. Tell us what you have in mind and we can create the first one for you.</p>
+              <p className="muted">Every piece can be made to order. Tell us what you have in mind and we can create it for you.</p>
               <div className="btn-row">
                 <Link to="/custom-sketches#enquiry" className="btn">
                   Request this style <ArrowUpRight size={16} className="btn-icon" aria-hidden />
@@ -127,8 +126,8 @@ export default function Gallery() {
 
       <CTASection
         title={['Seen a style you love?', '*Let’s make yours.*']}
-        text="Share a photograph and a few words about the person, the moment or the wall, and we will shape the piece around it."
-        video={{ src: '/video/studio-palette.mp4', poster: '/video/studio-palette-poster.webp', label: 'Watercolour palettes and sketchbooks on a studio table' }}
+        text="Share a reference, a photo of your wall or a few words about the idea, and we will shape the piece around it."
+        image={{ src: ctaArt.thumbnail!, alt: ctaArt.alt!, width: ctaArt.width, height: ctaArt.height }}
       />
     </div>
   );

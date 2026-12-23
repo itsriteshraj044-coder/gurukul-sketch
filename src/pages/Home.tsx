@@ -22,40 +22,38 @@ import '../styles/home.css';
 
 /** Homepage category cards: each uses a different artwork from the hero and portfolio below. */
 const collection: { category: CategoryId; art: string; area: string; title?: string }[] = [
-  { category: 'couples', art: 'watercolour-couple-portrait', area: 'a', title: 'Couple Sketches' },
-  { category: 'portraits', art: 'heritage-portrait', area: 'b', title: 'Portrait Sketches' },
-  { category: 'pencil', art: 'floral-line-art-mural', area: 'c', title: 'Pencil & Line Art' },
-  { category: 'murals', art: 'community-doodle-mural', area: 'd' },
-  { category: 'folk', art: 'gond-tree-of-life', area: 'e' },
-  { category: 'decor', art: 'family-nameplate', area: 'f', title: 'Special Occasion Pieces' },
+  { category: 'watercolour', art: 'himalayan-village-watercolour', area: 'a' },
+  { category: 'portraits', art: 'couple-pencil-portrait', area: 'b' },
+  { category: 'landscapes', art: 'calla-lily-sunset-canvas', area: 'c' },
+  { category: 'spiritual', art: 'radha-krishna-canvas', area: 'd' },
+  { category: 'floral', art: 'blue-leaves-canvas', area: 'e' },
+  { category: 'realism', art: 'street-vendor-painting', area: 'f' },
 ];
 
 const portfolioIds = [
-  'pink-city-mural',
-  'cherry-blossom-mural',
-  'cafe-doodle-mural',
-  'botanical-leaves-mural',
-  'floral-panel-wall',
-  'arch-botanical-mural',
-  'dining-hall-mural',
-  'restaurant-foliage-mural',
+  'ganesha-veena-canvas',
+  'countryside-cottage-watercolour',
+  'woman-contemporary-canvas',
+  'red-roof-cottage-watercolour',
+  'pond-house-watercolour',
 ];
 const portfolio = portfolioIds.map(artworkById);
-const studioShot = artworkById('mural-in-progress');
+const studioShot = artworkById('boy-at-doorway-watercolour');
+const ctaArt = artworkById('interior-line-art');
 
 const steps = [
-  { icon: SwatchBook, title: 'Choose Your Sketch Style', text: 'Pencil, charcoal, a colour portrait, folk art or a full wall: pick the look that suits your story.', color: 'var(--c-royal)' },
-  { icon: Camera, title: 'Share Your Photograph', text: 'Send one clear photo or a few. We will tell you if anything else would help the likeness.', color: 'var(--c-orange)' },
-  { icon: ClipboardCheck, title: 'Confirm Your Requirements', text: 'Size, medium, people and the little details to include are agreed with you before work begins.', color: 'var(--c-green-deep)' },
-  { icon: Gift, title: 'Receive Your Artwork', text: 'Your finished piece, made by hand for you and ready to frame, gift or hang.', color: 'var(--c-red)' },
+  { icon: SwatchBook, title: 'Choose Your Style', text: 'A spiritual painting, a landscape, a watercolour or a pencil portrait: pick the look that suits your space.', color: 'var(--c-royal)' },
+  { icon: Camera, title: 'Share Your Idea', text: 'Send a reference photo, a picture of your wall, or just describe what you want. We will tell you what else would help.', color: 'var(--c-orange)' },
+  { icon: ClipboardCheck, title: 'Confirm Your Requirements', text: 'Size, medium, colours and framing are agreed with you before work begins.', color: 'var(--c-green-deep)' },
+  { icon: Gift, title: 'Receive Your Artwork', text: 'Your finished piece, painted by hand and ready to hang or gift.', color: 'var(--c-red)' },
 ];
 
 const reasons = [
-  { icon: HeartHandshake, title: 'Personalized artwork', text: 'Every piece starts from your photographs and your story, never from a template.' },
-  { icon: Layers, title: 'Multiple sketch styles', text: 'Graphite, charcoal, colour portraits, Gond-inspired folk art and hand-painted walls.' },
-  { icon: ScanEye, title: 'Attention to detail', text: 'Jewellery, fabric, a familiar smile. The small things are where a likeness lives.' },
-  { icon: Sparkles, title: 'Made for meaningful occasions', text: 'Weddings, anniversaries, birthdays, tributes, farewells and new homes.' },
-  { icon: Brush, title: 'Built around your requirements', text: 'Size, medium and composition are shaped by what you ask for.' },
+  { icon: HeartHandshake, title: 'Original, hand-painted work', text: 'Every piece is painted by hand, never printed from a template.' },
+  { icon: Layers, title: 'Many styles', text: 'Spiritual and Indian contemporary art, landscapes, watercolours, florals and pencil portraits.' },
+  { icon: ScanEye, title: 'Attention to detail', text: 'Light on water, the fold of a robe, a familiar smile. The small things make a painting come alive.' },
+  { icon: Sparkles, title: 'Made for homes and occasions', text: 'Housewarmings, weddings, anniversaries, offices and corporate gifts.' },
+  { icon: Brush, title: 'Built around your space', text: 'Size, colours and composition are planned for the wall it will hang on.' },
   { icon: MessagesSquare, title: 'Personal, simple ordering', text: 'Talk to us directly on WhatsApp or through a short guided form.' },
 ];
 
@@ -98,8 +96,8 @@ export default function Home() {
   return (
     <div ref={ref} data-motion-scope>
       <Seo
-        title="GURUKUL Sketch | Custom Sketches, Portraits & Wall Art from Your Photos"
-        description="Turn your favourite photographs into hand-crafted pencil sketches, painted portraits, folk art and murals, made especially for you by GURUKUL Sketch."
+        title="Sarvashiva | Handmade Paintings, Spiritual Art & Custom Portraits"
+        description="Original hand-painted art by Sarvashiva: Buddha, Radha Krishna and Ganesha paintings, landscapes, watercolours, florals and custom pencil portraits. Gurgaon, Haryana."
       />
       <Hero />
 
@@ -109,11 +107,11 @@ export default function Home() {
           <div className="section-head section-head--split">
             <div>
               <p className="eyebrow" data-reveal>The collection</p>
-              <RevealText lines={['Every Sketch', '*Tells a Story.*']} className="h2" id="collection-title" />
+              <RevealText lines={['Every Painting', '*Tells a Story.*']} className="h2" id="collection-title" />
             </div>
             <p className="lead" data-reveal>
-              From quiet graphite studies to walls full of colour, each style has its own way of holding a memory.
-              Choose one to see more of it.
+              From devotional canvases to fresh watercolours and pencil portraits, each style brings its own mood to
+              a room. Choose one to see more of it.
             </p>
           </div>
           <div className="collection-grid">
@@ -144,16 +142,16 @@ export default function Home() {
       <section className="section section--cream transform" aria-labelledby="transform-title">
         <div className="container transform-grid">
           <div className="transform-copy">
-            <p className="eyebrow" data-reveal>From photo to keepsake</p>
-            <RevealText lines={['A photograph', 'remembers.', '*Art feels.*']} className="h2" id="transform-title" />
+            <p className="eyebrow" data-reveal>From first lines to finished canvas</p>
+            <RevealText lines={['A photograph', 'shows.', '*A painting feels.*']} className="h2" id="transform-title" />
             <p className="lead" data-reveal>
-              Drag the handle to compare. A sketch starts with structure, proportion and light; colour, texture and
-              all the small details are layered in until the piece feels like the people in it.
+              Drag the handle to compare. A painting starts with structure, proportion and light; colour, texture and
+              all the small details are layered in until the scene feels alive.
             </p>
             <ul className="transform-points" data-reveal-stagger>
-              <li><span style={{ background: 'var(--c-royal)' }} />Expression and likeness first</li>
-              <li><span style={{ background: 'var(--c-orange)' }} />Light, shadow and skin tones</li>
-              <li><span style={{ background: 'var(--c-green)' }} />Jewellery, fabric and hair, in detail</li>
+              <li><span style={{ background: 'var(--c-royal)' }} />Composition and drawing first</li>
+              <li><span style={{ background: 'var(--c-orange)' }} />Light, shadow and colour</li>
+              <li><span style={{ background: 'var(--c-green)' }} />Texture and fine detail, layer by layer</li>
             </ul>
           </div>
           <div className="transform-media" data-reveal>
@@ -172,7 +170,7 @@ export default function Home() {
             </div>
             <p className="lead" data-reveal>
               No complicated checkout. You tell us what you have in mind, we confirm the details together, and the
-              drawing begins.
+              painting begins.
             </p>
           </div>
           <div className="process-list">
@@ -210,10 +208,10 @@ export default function Home() {
                 <img src={studioShot.image} alt={studioShot.alt} width={studioShot.width} height={studioShot.height} loading="lazy" />
               </div>
             </div>
-            <p className="hand why-note" data-reveal>painted on site, one stroke at a time</p>
+            <p className="hand why-note" data-reveal>painted by hand, one stroke at a time</p>
           </div>
           <div className="why-copy">
-            <p className="eyebrow" data-reveal>Why GURUKUL Sketch</p>
+            <p className="eyebrow" data-reveal>Why Sarvashiva</p>
             <RevealText lines={['Made by hand.', '*Made for you.*']} className="h2" id="why-title" />
             <ul className="why-list" data-reveal-stagger>
               {reasons.map((r, i) => (
@@ -238,10 +236,10 @@ export default function Home() {
           <div className="section-head section-head--split">
             <div>
               <p className="eyebrow" data-reveal>Featured portfolio</p>
-              <RevealText lines={['Walls, portraits', '& *everything between.*']} className="h2" id="portfolio-title" />
+              <RevealText lines={['Canvases, watercolours', '& *everything between.*']} className="h2" id="portfolio-title" />
             </div>
             <div data-reveal>
-              <p className="lead">A few recent pieces, from café walls to keepsake portraits. Tap any artwork to see it larger.</p>
+              <p className="lead">A few recent pieces, from devotional canvases to watercolour scenes. Tap any artwork to see it larger.</p>
               <Link to="/gallery" className="text-link portfolio-link">
                 View All Artwork <ArrowUpRight size={16} aria-hidden />
               </Link>
@@ -268,7 +266,7 @@ export default function Home() {
       </section>
 
       <CTASection
-        video={{ src: '/video/pencil-study.mp4', poster: '/video/pencil-study-poster.webp', label: 'A pencil study being shaded in the studio' }}
+        image={{ src: ctaArt.image, alt: ctaArt.alt!, width: ctaArt.width, height: ctaArt.height }}
       />
     </div>
   );

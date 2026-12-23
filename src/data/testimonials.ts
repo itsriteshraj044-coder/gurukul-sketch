@@ -14,22 +14,22 @@ export const testimonials: Testimonial[] = [
   {
     id: 's1',
     quote:
-      'We sent one blurry photo from our engagement and were nervous about how it would turn out. The finished portrait felt more like us than the photo did.',
+      'We sent one photo from our engagement and the pencil portrait came out more like us than the photo itself.',
     name: 'Sample customer',
-    context: 'Couple portrait · placeholder review',
+    context: 'Pencil portrait · placeholder review',
   },
   {
     id: 's2',
     quote:
-      'They asked about the little things: the jewellery, the colour of the saree, how she usually smiles. You can see that care in every part of the piece.',
+      'The Buddha painting was made in the exact colours of our living room. It is the first thing guests notice.',
     name: 'Sample customer',
-    context: 'Anniversary gift · placeholder review',
+    context: 'Spiritual painting · placeholder review',
   },
   {
     id: 's3',
     quote:
-      'Our café wall went from blank to the first thing every guest photographs. The process was simple and we were kept updated throughout.',
+      'We asked for a large landscape for our office reception. The size, frame and colours were all agreed before work started.',
     name: 'Sample customer',
-    context: 'Wall mural · placeholder review',
+    context: 'Landscape on canvas · placeholder review',
   },
 ];

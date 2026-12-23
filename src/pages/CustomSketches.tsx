@@ -14,8 +14,8 @@ import { whatsappLink, defaultWhatsappMessage } from '../utils/whatsapp';
 import { ease } from '../utils/motion';
 import '../styles/pages.css';
 
-const heroMain = artworkById('watercolour-couple-portrait');
-const heroSide = artworkById('gond-tree-of-life');
+const heroMain = artworkById('pond-house-watercolour');
+const heroSide = artworkById('ganesha-veena-canvas');
 
 export default function CustomSketches() {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,17 +36,17 @@ export default function CustomSketches() {
   return (
     <div ref={ref} data-motion-scope>
       <Seo
-        title="Order a Custom Sketch or Portrait"
-        description="Request a personalised pencil sketch, charcoal portrait, couple or family portrait, folk art piece or wall mural. Share your photo and requirements in a few simple steps."
+        title="Order a Custom Painting or Portrait"
+        description="Order a custom painting from Sarvashiva: spiritual art, landscapes, watercolours, floral canvases, pencil portraits or a piece made for your space. Share your idea in a few simple steps."
       />
       <PageHero
         className="custom-hero"
-        eyebrow="Custom sketches"
-        title={['Your Photo.', 'Your Story.', '*Your Custom Sketch.*']}
+        eyebrow="Custom artwork"
+        title={['Your Idea.', 'Your Space.', '*Your Custom Painting.*']}
         intro={
           <p>
-            Choose a style, share a photograph and tell us what matters to you. We will confirm the details with you
-            before anything is drawn, so the finished piece is exactly what you hoped for.
+            Choose a style, share a reference or a photo of your wall, and tell us what matters to you. We will confirm
+            size, colours and details with you before we start, so the finished piece is exactly what you hoped for.
           </p>
         }
         media={
@@ -59,7 +59,7 @@ export default function CustomSketches() {
             <div className="ch-side art-frame" data-speed="0.25">
               <img src={heroSide.thumbnail} alt={heroSide.alt} width={heroSide.width} height={heroSide.height} />
             </div>
-            <p className="hand ch-note" data-reveal>from photo… to keepsake</p>
+            <p className="hand ch-note" data-reveal>from idea… to your wall</p>
           </div>
         }
       >
@@ -142,8 +142,8 @@ export default function CustomSketches() {
               <RevealText lines={['Let’s plan', '*your piece together.*']} className="h2" id="enquiry-title" />
             </div>
             <ul className="enquiry-assure" data-reveal-stagger>
-              <li><Ruler size={18} aria-hidden /> Size, medium and details are confirmed with you before work begins.</li>
-              <li><ShieldCheck size={18} aria-hidden /> Share one photo or several; we will tell you if anything else would help.</li>
+              <li><Ruler size={18} aria-hidden /> Size, medium, colours and framing are confirmed with you before work begins.</li>
+              <li><ShieldCheck size={18} aria-hidden /> Share a reference photo or a picture of your wall; we will tell you if anything else would help.</li>
             </ul>
           </div>
           <div data-reveal>

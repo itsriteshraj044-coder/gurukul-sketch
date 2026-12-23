@@ -26,7 +26,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   return (
     <div className="preloader" ref={ref} aria-hidden="true">
       <div className="pre-mark">
-        <img className="pre-logo" src={logoUrl} alt="" width={992} height={293} />
+        <img className="pre-logo" src={logoUrl} alt="" width={1200} height={223} />
         <span className="pre-pencil" />
       </div>
     </div>

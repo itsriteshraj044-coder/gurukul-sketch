@@ -13,7 +13,7 @@ import { site } from '../config/site';
 import { artworkById } from '../data/artworks';
 import '../styles/pages.css';
 
-const enquiryTypes = ['Custom sketch or portrait', 'Wall mural', 'Folk art piece', 'Gift for an occasion', 'Something else'];
+const enquiryTypes = ['Buy a painting from the gallery', 'Custom painting', 'Pencil portrait', 'Art for home / office interiors', 'Gift for an occasion', 'Something else'];
 
 type Form = { name: string; email: string; phone: string; type: string; message: string };
 const EMPTY: Form = { name: '', email: '', phone: '', type: '', message: '' };
@@ -30,7 +30,7 @@ function validate(f: Form): Errors {
   return e;
 }
 
-const sideArt = artworkById('gond-tree-of-life');
+const sideArt = artworkById('blue-leaves-canvas');
 
 export default function Contact() {
   const ref = useRef<HTMLDivElement>(null);
@@ -97,15 +97,15 @@ export default function Contact() {
     <div ref={ref} data-motion-scope>
       <Seo
         title="Contact"
-        description="Have a sketch in mind? Contact GURUKUL Sketch on WhatsApp, by email or through the enquiry form to talk about your custom artwork."
+        description="Contact Sarvashiva on WhatsApp or call +91 93118 83051 to buy a painting or order custom artwork. 1315/3, Rajiv Nagar East, Gurgaon, Haryana."
       />
       <section className="contact-hero">
         <div className="container">
           <p className="eyebrow" data-reveal>Contact</p>
-          <RevealText as="h1" lines={['Have a Sketch in Mind?', '*Let’s Talk.*']} className="h1 contact-title" />
+          <RevealText as="h1" lines={['Have a Painting in Mind?', '*Let’s Talk.*']} className="h1 contact-title" />
           <p className="lead" data-reveal>
-            Questions about styles, sizes or a wall you would like painted? Send a message, or reach us directly on
-            WhatsApp.
+            Questions about a painting, sizes, prices or a custom piece for your wall? Send a message, call us, or reach us
+            directly on WhatsApp.
           </p>
         </div>
       </section>
@@ -170,7 +170,7 @@ export default function Contact() {
                       {err('email')}
                     </div>
                   </div>
-                  <p className="field-hint">Phone or email is needed so we can reply; both is best.</p>
+                  <p className="field-hint">Phone or email is needed so we can reply; phone / WhatsApp is quickest.</p>
                   <div className="field">
                     <label className="field-label" htmlFor={`${uid}-message`}>Message</label>
                     <textarea className="input" {...fp('message')} value={form.message} onChange={update('message')} maxLength={2000} placeholder="Tell us what you have in mind…" />
@@ -235,21 +235,36 @@ export default function Contact() {
                   <span className="contact-card-sub">The quickest way to share photos</span>
                 </span>
               </a>
-              <a className="contact-card" href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Custom sketch enquiry')}`}>
-                <span className="contact-card-icon"><Mail size={20} aria-hidden /></span>
-                <span>
-                  <span className="contact-card-title">Email us</span>
-                  <span className="contact-card-sub">{site.contact.email}</span>
-                </span>
-              </a>
+              {site.contact.email ? (
+                <a className="contact-card" href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Artwork enquiry')}`}>
+                  <span className="contact-card-icon"><Mail size={20} aria-hidden /></span>
+                  <span>
+                    <span className="contact-card-title">Email us</span>
+                    <span className="contact-card-sub">{site.contact.email}</span>
+                  </span>
+                </a>
+              ) : (
+                <a className="contact-card" href={`tel:${site.contact.phoneHref}`}>
+                  <span className="contact-card-icon"><Phone size={20} aria-hidden /></span>
+                  <span>
+                    <span className="contact-card-title">Call us</span>
+                    <span className="contact-card-sub">{site.contact.phoneDisplay}</span>
+                  </span>
+                </a>
+              )}
             </div>
             <ul className="contact-details">
               <li>
                 <Phone size={17} aria-hidden />
                 {site.contact.phoneHref ? <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phoneDisplay}</a> : <span>{site.contact.phoneDisplay}</span>}
               </li>
-              <li><MapPin size={17} aria-hidden /><span>{site.contact.address}</span></li>
-              <li><Clock size={17} aria-hidden /><span>{site.contact.responseNote}</span></li>
+              <li>
+                <MapPin size={17} aria-hidden />
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.address)}`} target="_blank" rel="noopener noreferrer">
+                  {site.contact.address}
+                </a>
+              </li>
+              {site.contact.responseNote && <li><Clock size={17} aria-hidden /><span>{site.contact.responseNote}</span></li>}
             </ul>
           </aside>
         </div>

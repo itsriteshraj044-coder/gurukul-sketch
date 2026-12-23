@@ -4,13 +4,12 @@
  * use its id in src/data/artworks.ts.
  */
 export type CategoryId =
+  | 'spiritual'
+  | 'watercolour'
+  | 'landscapes'
+  | 'floral'
   | 'portraits'
-  | 'couples'
-  | 'family'
-  | 'pencil'
-  | 'charcoal'
-  | 'murals'
-  | 'folk'
+  | 'realism'
   | 'decor';
 
 export type Category = {
@@ -25,14 +24,13 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  { id: 'portraits', label: 'Portraits', blurb: 'Faces and characters painted with presence and quiet detail.', accent: 'var(--c-royal)' },
-  { id: 'couples', label: 'Couples', blurb: 'Engagements, weddings and the two of you, held in one frame.', accent: 'var(--c-red)' },
-  { id: 'family', label: 'Family', blurb: 'Everyone together: generations, siblings, the whole household.', accent: 'var(--c-green)', hideWhenEmpty: true },
-  { id: 'pencil', label: 'Pencil & Line Art', blurb: 'Graphite tones and confident lines, from paper to full walls.', accent: 'var(--c-navy)' },
-  { id: 'charcoal', label: 'Charcoal', blurb: 'Deep blacks and soft smudges for dramatic, expressive portraits.', accent: 'var(--c-ink)', hideWhenEmpty: true },
-  { id: 'murals', label: 'Wall Murals', blurb: 'Hand-painted walls for homes, cafés and restaurants.', accent: 'var(--c-orange)' },
-  { id: 'folk', label: 'Folk Art', blurb: 'Gond-inspired trees, birds and animals in patterned colour.', accent: 'var(--c-purple)' },
-  { id: 'decor', label: 'Custom Décor', blurb: 'Nameplates and personal pieces made for a specific home.', accent: 'var(--c-gold-deep)' },
+  { id: 'spiritual', label: 'Spiritual & Indian Art', blurb: 'Buddha, Radha Krishna, Ganesha and Indian contemporary pieces in bold colour.', accent: 'var(--c-purple)' },
+  { id: 'watercolour', label: 'Watercolour', blurb: 'Cottages, hills, ponds and still life in light, transparent washes.', accent: 'var(--c-royal)' },
+  { id: 'landscapes', label: 'Landscapes on Canvas', blurb: 'Mountains, lakes and sunsets painted rich and large on canvas.', accent: 'var(--c-orange)' },
+  { id: 'floral', label: 'Floral & Botanical', blurb: 'Lotus ponds and leafy branches for calm, elegant walls.', accent: 'var(--c-green)' },
+  { id: 'portraits', label: 'Pencil Portraits', blurb: 'Graphite portraits drawn from your photograph, with soft tonal shading.', accent: 'var(--c-navy)' },
+  { id: 'realism', label: 'Realistic Scenes', blurb: 'Everyday life and people, painted with light, mood and detail.', accent: 'var(--c-red)' },
+  { id: 'decor', label: 'Art for Interiors', blurb: 'Pieces planned for a specific room, office or home.', accent: 'var(--c-gold-deep)' },
 ];
 
 export const categoryById = (id: string): Category | undefined => categories.find((c) => c.id === id);

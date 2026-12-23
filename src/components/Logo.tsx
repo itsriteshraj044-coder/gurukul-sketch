@@ -1,17 +1,25 @@
 import { Link } from 'react-router-dom';
 import logoUrl from '../assets/logo.webp';
+import logoStackedUrl from '../assets/logo-stacked.webp';
+import { site } from '../config/site';
 
 /**
- * Brand logo. To replace it, overwrite src/assets/logo.webp with a transparent
- * WEBP/PNG (or change the import to an .svg). Always place it on a light surface:
- * the lettering is knocked out of the colour blocks.
+ * Brand logo (transparent background, gold emblem + black lettering, for light surfaces).
+ *  - horizontal: emblem beside the wordmark, used in the navigation and preloader
+ *  - stacked:    emblem above the wordmark, used in the footer
  */
-export const LOGO_RATIO = 992 / 293;
+const variants = {
+  horizontal: { src: logoUrl, width: 1200, height: 223 },
+  stacked: { src: logoStackedUrl, width: 800, height: 402 },
+} as const;
 
-export function Logo({ className = '', onClick }: { className?: string; onClick?: () => void }) {
+type Props = { className?: string; onClick?: () => void; variant?: keyof typeof variants };
+
+export function Logo({ className = '', onClick, variant = 'horizontal' }: Props) {
+  const v = variants[variant];
   return (
-    <Link to="/" className={`logo ${className}`} aria-label="GURUKUL Sketch, home" onClick={onClick}>
-      <img src={logoUrl} alt="GURUKUL Sketch" width={992} height={293} decoding="async" />
+    <Link to="/" className={`logo ${className}`} aria-label={`${site.name}, home`} onClick={onClick}>
+      <img src={v.src} alt={site.domain.toUpperCase()} width={v.width} height={v.height} decoding="async" />
     </Link>
   );
 }

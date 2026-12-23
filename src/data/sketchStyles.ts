@@ -1,7 +1,7 @@
 import type { CategoryId } from './categories';
 
 /**
- * Styles customers can order on the Custom Sketches page.
+ * Styles customers can order on the Custom Art page.
  * Edit freely: the enquiry form reads its options from this list.
  */
 export type SketchStyle = {
@@ -20,60 +20,62 @@ export type SketchStyle = {
 
 export const sketchStyles: SketchStyle[] = [
   {
-    id: 'single-portrait', title: 'Single Portrait', accent: 'var(--c-royal)',
-    summary: 'One person, drawn or painted from your favourite photograph.',
-    bestFor: 'Birthdays, tributes, a portrait of a parent or grandparent',
-    image: '/artwork/heritage-portrait-sm.webp', imageAlt: 'Painted portrait example',
-    asksPeopleCount: false, galleryCategory: 'portraits',
+    id: 'spiritual', title: 'Spiritual Painting', accent: 'var(--c-purple)',
+    summary: 'Buddha, Radha Krishna, Ganesha and other devotional subjects on canvas.',
+    bestFor: 'Living rooms, pooja rooms, housewarming gifts',
+    image: '/artwork/buddha-lotus-canvas-sm.webp', imageAlt: 'Buddha with lotus painting example',
+    asksPeopleCount: false, galleryCategory: 'spiritual',
   },
   {
-    id: 'couple', title: 'Couple Portrait', accent: 'var(--c-red)',
-    summary: 'The two of you together, in pencil or in colour.',
-    bestFor: 'Engagements, weddings, anniversaries',
-    image: '/artwork/engagement-couple-portrait-sm.webp', imageAlt: 'Painted couple portrait example',
-    asksPeopleCount: false, galleryCategory: 'couples',
+    id: 'pencil-portrait', title: 'Pencil Portrait', accent: 'var(--c-navy)',
+    summary: 'A graphite portrait of one person, a couple or a family, drawn from your photograph.',
+    bestFor: 'Anniversaries, birthdays, weddings, gifts for parents',
+    image: '/artwork/couple-pencil-portrait-sm.webp', imageAlt: 'Pencil couple portrait example',
+    asksPeopleCount: true, galleryCategory: 'portraits',
   },
   {
-    id: 'family', title: 'Family Portrait', accent: 'var(--c-green)',
-    summary: 'Several people in one artwork, composed from your family photographs.',
-    bestFor: 'Housewarmings, reunions, gifts for parents',
-    asksPeopleCount: true,
+    id: 'landscape', title: 'Landscape on Canvas', accent: 'var(--c-orange)',
+    summary: 'Mountains, lakes, valleys and sunsets, painted large for a statement wall.',
+    bestFor: 'Living rooms, offices, hotel and reception walls',
+    image: '/artwork/mountain-lake-canvas-sm.webp', imageAlt: 'Mountain lake painting example',
+    asksPeopleCount: false, galleryCategory: 'landscapes',
   },
   {
-    id: 'pencil', title: 'Pencil Sketch', accent: 'var(--c-navy)',
-    summary: 'Classic graphite tones with soft shading and fine detail.',
-    bestFor: 'Timeless keepsakes and minimal interiors',
-    image: '/artwork/pencil-portrait-sm.webp', imageAlt: 'Pencil portrait sketch example',
-    asksPeopleCount: true, galleryCategory: 'pencil',
+    id: 'watercolour', title: 'Watercolour Painting', accent: 'var(--c-royal)',
+    summary: 'Light, fresh watercolours of homes, places, still life or a scene from your photo.',
+    bestFor: 'Your home or hometown, travel memories, gifts',
+    image: '/artwork/red-roof-cottage-watercolour-sm.webp', imageAlt: 'Watercolour cottage example',
+    asksPeopleCount: false, galleryCategory: 'watercolour',
   },
   {
-    id: 'charcoal', title: 'Charcoal Sketch', accent: 'var(--c-ink)',
-    summary: 'Rich blacks and expressive texture for a dramatic finish.',
-    bestFor: 'Statement portraits with strong light and shadow',
-    asksPeopleCount: true,
+    id: 'indian-contemporary', title: 'Indian Contemporary Art', accent: 'var(--c-red)',
+    summary: 'Bold, stylised figures and colour inspired by Indian traditions.',
+    bestFor: 'Feature walls, cafés, boutiques and modern homes',
+    image: '/artwork/woman-contemporary-canvas-sm.webp', imageAlt: 'Indian contemporary painting example',
+    asksPeopleCount: false, galleryCategory: 'spiritual',
   },
   {
-    id: 'gift', title: 'Special Gift Artwork', accent: 'var(--c-orange)',
-    summary: 'A personal piece planned around an occasion, a story or a surprise.',
-    bestFor: 'Weddings, retirements, farewells and milestone days',
-    image: '/artwork/bridal-couple-portrait-sm.webp', imageAlt: 'Bridal couple portrait example',
-    asksPeopleCount: true, galleryCategory: 'couples',
+    id: 'floral', title: 'Floral & Botanical', accent: 'var(--c-green)',
+    summary: 'Lotus ponds, leaves and flowers in calm, elegant colour schemes.',
+    bestFor: 'Bedrooms, dining areas, matching your interior colours',
+    image: '/artwork/lotus-pond-canvas-sm.webp', imageAlt: 'Lotus pond painting example',
+    asksPeopleCount: false, galleryCategory: 'floral',
   },
   {
-    id: 'folk', title: 'Folk Art Piece', accent: 'var(--c-purple)',
-    summary: 'Gond-inspired trees, birds and animals in patterned colour.',
-    bestFor: 'Living rooms, nurseries, cultural gifts',
-    image: '/artwork/gond-deer-tree-sm.webp', imageAlt: 'Gond-style folk painting example',
-    asksPeopleCount: false, galleryCategory: 'folk',
+    id: 'realistic', title: 'Realistic Scene', accent: 'var(--c-ink)',
+    summary: 'People and everyday moments painted with light, mood and detail.',
+    bestFor: 'Story-telling pieces and collectors',
+    image: '/artwork/street-vendor-painting-sm.webp', imageAlt: 'Realistic street scene painting example',
+    asksPeopleCount: true, galleryCategory: 'realism',
   },
   {
-    id: 'mural', title: 'Wall Mural', accent: 'var(--c-gold-deep)',
-    summary: 'A hand-painted wall for a home, café, studio or restaurant.',
-    bestFor: 'Feature walls, entrances and dining spaces',
-    image: '/artwork/cherry-blossom-mural-sm.webp', imageAlt: 'Cherry blossom wall mural example',
-    asksPeopleCount: false, galleryCategory: 'murals',
+    id: 'interior', title: 'Art for Your Space', accent: 'var(--c-gold-deep)',
+    summary: 'A piece planned around a specific wall, room size and colour palette.',
+    bestFor: 'Homes, offices, studios and showrooms',
+    image: '/artwork/interior-line-art-sm.webp', imageAlt: 'Framed line art in a modern room',
+    asksPeopleCount: false, galleryCategory: 'decor',
   },
 ];
 
 /** Finish options offered in step 1 of the enquiry form. */
-export const finishOptions = ['Pencil / graphite', 'Charcoal', 'Colour painting', 'Not sure yet, advise me'] as const;
+export const finishOptions = ['Pencil / graphite', 'Watercolour', 'Painting on canvas', 'Not sure yet, advise me'] as const;

@@ -14,7 +14,7 @@ import { ease } from '../utils/motion';
 export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/custom-sketches', label: 'Custom Sketches' },
+  { to: '/custom-sketches', label: 'Custom Art' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ] as const;
@@ -73,7 +73,7 @@ export function Navbar() {
 
         <div className="nav-actions">
           <Link to="/custom-sketches#enquiry" className="btn btn--small nav-cta">
-            Order Your Sketch <ArrowUpRight size={16} className="btn-icon" aria-hidden />
+            Order Your Artwork <ArrowUpRight size={16} className="btn-icon" aria-hidden />
           </Link>
           <button
             type="button"
@@ -150,13 +150,17 @@ export function Navbar() {
                 exit={{ opacity: 0 }}
               >
                 <Link to="/custom-sketches#enquiry" className="btn">
-                  Order Your Sketch <ArrowUpRight size={16} className="btn-icon" aria-hidden />
+                  Order Your Artwork <ArrowUpRight size={16} className="btn-icon" aria-hidden />
                 </Link>
                 <a className="btn btn--ghost" href={whatsappLink(defaultWhatsappMessage)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle size={16} aria-hidden /> WhatsApp
                 </a>
                 <p className="mobile-menu-mail">
-                  <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+                  {site.contact.email ? (
+                    <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+                  ) : (
+                    <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phoneDisplay}</a>
+                  )}
                 </p>
               </motion.div>
             </div>
