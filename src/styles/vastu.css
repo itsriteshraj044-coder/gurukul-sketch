@@ -226,29 +226,3 @@ button.vastu-cell:focus-visible { outline: 3px solid var(--c-royal); outline-off
 .vastu-avoid svg { flex: none; margin-top: 0.15rem; color: var(--c-red); }
 .vastu-panel .btn-row { align-items: center; gap: 0.75rem 1.5rem; }
 
-.vastu-tips {
-  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-  padding: clamp(1.4rem, 1rem + 2vw, 2.25rem);
-  border: 1px dashed rgba(212, 122, 22, 0.45);
-  border-radius: var(--radius-m);
-  background: rgba(255, 255, 255, 0.6);
-}
-.vastu-tips-title { font-size: var(--fs-h3); color: var(--c-navy); margin-bottom: 1.25rem; }
-.vastu-tips ul { display: grid; gap: 0.8rem 2.5rem; list-style: none; margin: 0; padding: 0; counter-reset: tip; }
-@media (min-width: 760px) { .vastu-tips ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.vastu-tips li { position: relative; padding-left: 2.25rem; line-height: 1.55; counter-increment: tip; }
-.vastu-tips li::before {
-  content: counter(tip);
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--c-orange);
-  color: #fff;
-  font-size: var(--fs-tiny);
-  font-weight: 800;
-}

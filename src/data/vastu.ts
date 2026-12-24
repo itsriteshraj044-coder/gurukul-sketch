@@ -174,16 +174,6 @@ export const vastuDirections: VastuDirection[] = [
   },
 ];
 
-/** Quick rules shown under the direction guide. */
-export const vastuArtTips = [
-  'Hang paintings at eye level, centred on the wall, never leaning on the floor.',
-  'Place Lord Ganesha near the entrance, facing into the home.',
-  'Avoid art showing war, crying faces, hunting animals, sinking ships or dried trees.',
-  'Keep the centre of the home (Brahmasthan) open, light and free of heavy decor.',
-  'Choose devotional art for the puja room and NE corner, not for bedrooms.',
-  'Replace torn, faded or broken frames: they are believed to hold stagnant energy.',
-];
-
 export type VastuService = { title: string; text: string; icon: 'house' | 'building' | 'map' | 'palette' };
 
 export const vastuServices: VastuService[] = [

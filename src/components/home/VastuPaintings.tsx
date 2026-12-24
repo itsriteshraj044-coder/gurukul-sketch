@@ -5,7 +5,7 @@ import { ArrowUpRight, Ban, Check, Sparkles } from 'lucide-react';
 import { RevealText } from '../RevealText';
 import { WhatsAppGlyph } from '../WhatsAppButton';
 import { artworkById } from '../../data/artworks';
-import { vastuArtTips, vastuDirections, type VastuDirectionId } from '../../data/vastu';
+import { vastuDirections, type VastuDirectionId } from '../../data/vastu';
 import { vastuPaintingMessage, whatsappLink } from '../../utils/whatsapp';
 import { ease } from '../../utils/motion';
 
@@ -124,15 +124,6 @@ export function VastuPaintings() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
-
-        <div className="vastu-tips" data-reveal>
-          <h3 className="vastu-tips-title">Quick Vastu tips for wall art</h3>
-          <ul>
-            {vastuArtTips.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
