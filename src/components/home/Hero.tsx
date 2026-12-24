@@ -38,7 +38,7 @@ export function Hero() {
     const q = gsap.utils.selector(ref);
 
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
-    tl.from(q('.hero-eyebrow'), { y: 20, autoAlpha: 0, duration: 0.8 })
+    tl.from(q('.hero-vastu, .hero-eyebrow'), { y: 20, autoAlpha: 0, duration: 0.8 })
       .from(q('.hero-title .reveal-word-inner'), { yPercent: 118, rotate: 3, duration: 1.25, stagger: 0.07 }, '-=0.5')
       .from(q('.hero-underline path'), { strokeDashoffset: 420, duration: 1.1, ease: 'power2.inOut' }, '-=0.55')
       .from(q('.hero-sub'), { y: 24, autoAlpha: 0, duration: 0.9 }, '-=0.9')
@@ -223,6 +223,11 @@ export function Hero() {
     <section className="hero" ref={ref} aria-labelledby="hero-title">
       <div className="container hero-grid">
         <div className="hero-copy">
+          <a href="#vastu-consultation" className="hero-vastu">
+            <span className="hero-vastu-badge">New</span>
+            Vastu consultation for homes &amp; offices
+            <ArrowUpRight size={14} aria-hidden />
+          </a>
           <p className="eyebrow hero-eyebrow">Handmade paintings &amp; custom art</p>
           <div className="hero-title-wrap">
             <RevealText as="h1" id="hero-title" className="display-hero hero-title" lines={['Art for Your', '*Walls,*', '*Made by Hand.*']} trigger="none" />

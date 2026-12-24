@@ -12,3 +12,10 @@ export function whatsappLink(message = ''): string {
 
 export const defaultWhatsappMessage =
   'Hello Sarvashiva! I would like to know more about your paintings and custom artwork.';
+
+export const vastuWhatsappMessage =
+  'Namaste Sarvashiva! I would like to book a Vastu consultation for my home / office. Please share the details.';
+
+/** Pre-filled message asking which painting suits a given Vastu direction. */
+export const vastuPaintingMessage = (direction: string) =>
+  `Namaste Sarvashiva! I am looking for a Vastu-friendly painting for the ${direction} wall of my space. Please suggest some options.`;

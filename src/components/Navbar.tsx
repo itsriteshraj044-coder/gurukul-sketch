@@ -15,11 +15,15 @@ export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/custom-sketches', label: 'Custom Art' },
+  { to: '/#vastu-consultation', label: 'Vastu' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ] as const;
 
-const menuColors = ['var(--c-royal)', 'var(--c-orange)', 'var(--c-green)', 'var(--c-red)', 'var(--c-purple)'];
+const menuColors = ['var(--c-royal)', 'var(--c-orange)', 'var(--c-green)', 'var(--c-gold-deep)', 'var(--c-red)', 'var(--c-purple)'];
+
+/** Links that point at a section (e.g. `/#vastu-consultation`) are never shown as the active page. */
+const isAnchor = (to: string) => to.includes('#');
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -52,6 +56,9 @@ export function Navbar() {
           <ul>
             {navLinks.map((l) => (
               <li key={l.to}>
+                {isAnchor(l.to) ? (
+                  <Link to={l.to} className="nav-link nav-link--vastu">{l.label}</Link>
+                ) : (
                 <NavLink to={l.to} end={l.to === '/'} className="nav-link">
                   {({ isActive }) => (
                     <>
@@ -66,6 +73,7 @@ export function Navbar() {
                     </>
                   )}
                 </NavLink>
+                )}
               </li>
             ))}
           </ul>
@@ -136,10 +144,17 @@ export function Navbar() {
                       show: { y: '0%', opacity: 1, transition: { duration: 0.7, ease: ease.out } },
                     }}
                   >
-                    <NavLink to={l.to} end={l.to === '/'} className="mobile-link" style={{ ['--accent' as string]: menuColors[i] }}>
-                      <span className="mobile-link-num">0{i + 1}</span>
-                      {l.label}
-                    </NavLink>
+                    {isAnchor(l.to) ? (
+                      <Link to={l.to} className="mobile-link" style={{ ['--accent' as string]: menuColors[i] }} onClick={() => setOpen(false)}>
+                        <span className="mobile-link-num">0{i + 1}</span>
+                        {l.label} <em className="mobile-link-note">Consultation</em>
+                      </Link>
+                    ) : (
+                      <NavLink to={l.to} end={l.to === '/'} className="mobile-link" style={{ ['--accent' as string]: menuColors[i] }}>
+                        <span className="mobile-link-num">0{i + 1}</span>
+                        {l.label}
+                      </NavLink>
+                    )}
                   </motion.li>
                 ))}
               </motion.ul>

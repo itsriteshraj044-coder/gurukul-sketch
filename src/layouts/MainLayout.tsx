@@ -6,6 +6,7 @@ import { Footer } from '../components/Footer';
 import { Preloader } from '../components/Preloader';
 import { CustomCursor } from '../components/CustomCursor';
 import { WhatsAppButton } from '../components/WhatsAppButton';
+import { VastuButton } from '../components/VastuButton';
 import { useSmoothScroll } from '../hooks/SmoothScroll';
 import { useAppReady } from '../hooks/AppReady';
 import { ScrollTrigger } from '../utils/gsap';
@@ -93,6 +94,7 @@ export function MainLayout({ showIntro }: { showIntro: boolean }) {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <VastuButton />
       <WhatsAppButton />
       <CustomCursor />
     </>

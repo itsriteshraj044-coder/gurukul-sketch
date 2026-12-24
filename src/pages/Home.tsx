@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Brush, Camera, ClipboardCheck, Gift, HeartHandshake, Layers, ScanEye, Sparkles, SwatchBook, MessagesSquare } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { Hero } from '../components/home/Hero';
+import { VastuConsultation } from '../components/home/VastuConsultation';
+import { VastuPaintings } from '../components/home/VastuPaintings';
 import { RevealText } from '../components/RevealText';
 import { ArtworkCard } from '../components/ArtworkCard';
 import { BeforeAfter } from '../components/BeforeAfter';
@@ -19,6 +21,7 @@ import { testimonials } from '../data/testimonials';
 import { transformation } from '../data/transformation';
 import { site } from '../config/site';
 import '../styles/home.css';
+import '../styles/vastu.css';
 
 /** Homepage category cards: each uses a different artwork from the hero and portfolio below. */
 const collection: { category: CategoryId; art: string; area: string; title?: string }[] = [
@@ -100,6 +103,7 @@ export default function Home() {
         description="Original hand-painted art by Sarvashiva: Buddha, Radha Krishna and Ganesha paintings, landscapes, watercolours, florals and custom pencil portraits. Gurgaon, Haryana."
       />
       <Hero />
+      <VastuConsultation />
 
       {/* ---------- Featured collection ---------- */}
       <section className="section" id="collection" aria-labelledby="collection-title">
@@ -137,6 +141,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------- Paintings as per Vastu ---------- */}
+      <VastuPaintings />
 
       {/* ---------- Before / after ---------- */}
       <section className="section section--cream transform" aria-labelledby="transform-title">

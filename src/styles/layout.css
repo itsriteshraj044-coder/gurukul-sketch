@@ -243,3 +243,70 @@
   .wa-float { width: 3.5rem; padding: 0; justify-content: center; }
   .wa-float-label { display: none; }
 }
+
+/* ---------- Floating Vastu consultation ---------- */
+.vastu-float {
+  position: fixed;
+  z-index: 50;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.5rem;
+  padding: 0 1.1rem 0 0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e8891c, #c4600b);
+  color: #fff;
+  box-shadow: 0 16px 34px -14px rgba(169, 95, 12, 0.8);
+}
+.vastu-float::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(232, 137, 28, 0.55);
+  animation: vastu-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes vastu-pulse {
+  0% { transform: scale(0.96); opacity: 0.9; }
+  70%, 100% { transform: scale(1.12); opacity: 0; }
+}
+.vastu-float-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #c4600b;
+  flex: none;
+}
+.vastu-float-icon svg { animation: vastu-spin 9s linear infinite; }
+@keyframes vastu-spin { to { transform: rotate(360deg); } }
+.vastu-float-text { display: grid; line-height: 1.15; }
+.vastu-float-label { font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+.vastu-float-sub { font-size: 0.72rem; opacity: 0.9; white-space: nowrap; }
+@media (max-width: 720px) {
+  .vastu-float { height: 3.25rem; padding-right: 0.95rem; gap: 0.5rem; }
+  .vastu-float-icon { width: 2.55rem; height: 2.55rem; }
+  .vastu-float-label { font-size: 0.82rem; }
+  .vastu-float-sub { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vastu-float::before, .vastu-float-icon svg { animation: none; }
+}
+
+/* Vastu link in the navigation */
+.nav-link--vastu { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--c-orange-deep); }
+.nav-link--vastu::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--c-orange);
+  box-shadow: 0 0 0 3px rgba(212, 122, 22, 0.18);
+}
+.nav-link--vastu::after { background: var(--c-orange); }
+.nav-link--vastu:hover { color: var(--c-orange); }
+.mobile-link-note { font-size: 0.45em; font-style: normal; font-family: var(--f-body); font-weight: 700; color: var(--c-orange-deep); letter-spacing: 0.02em; align-self: center; }
